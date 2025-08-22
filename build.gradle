@@ -1,0 +1,37 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'com.infomaximum'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'com.fasterxml.jackson.core:jackson-core:2.17.1'
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.17.1'
+    implementation 'org.apache.commons:commons-csv:1.10.0'
+    testImplementation platform('org.junit:junit-bom:5.9.1')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+}
+
+test {
+    useJUnitPlatform()
+    // Подробный лог тестов
+    testLogging {
+        events "passed", "skipped", "failed"
+        exceptionFormat "short"
+        showStandardStreams = true
+    }
+    // Ограничение памяти тестовой JVM (имитация прод-условий)
+    jvmArgs '-Xmx512m'
+    // Прокидываем системные свойства в тестовую JVM
+    systemProperty "runScaleTests", System.getProperty("runScaleTests", "1")
+}
+
+application {
+    mainClass = 'com.infomaximum.Main'
+}
